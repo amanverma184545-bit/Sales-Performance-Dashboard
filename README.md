@@ -2,14 +2,6 @@
 
 **Aman Verma · B.Tech CSE, 2nd Year · 2500320100163**
 
-## Present the project
-
-Open **Aman_Verma_Report.pdf** in full-screen mode. Page 3 shows the star schema. Page 7 covers verification. See **Speaking_notes.md** for a short walkthrough and questions.
-
-Open **powerbi/Sales.pbix** in Power BI Desktop. All data is embedded. Four slicers control year, region, category and customer segment. Pick West and check that the order count changes to 1,587. Clear the slicer, hover over the monthly chart, enable drill mode and select a month to see order dates. Use the up arrow to return.
-
-Open **Dashboard.html** directly in Chrome or Edge for an offline alternative. Select a point to see daily results and a product to inspect the largest matching lines. Export selection downloads the filtered rows.
-
 ## Business question
 
 Did revenue grow because customers placed more orders or spent more per order? Which regions and products should a retail manager investigate first?
