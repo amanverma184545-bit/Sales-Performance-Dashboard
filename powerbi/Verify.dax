@@ -1,0 +1,1 @@
+EVALUATE ROW("Rows", [Lines], "USD", FORMAT([Revenue],"0.0000"), "Orders",[Orders], "Customers",[Customers], "Variance",FORMAT(DIVIDE([Revenue]-2261536.7827,2261536.7827),"0.0000%"))

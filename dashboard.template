@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sales performance • Aman Verma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#122e42;font:15px 'Segoe UI',sans-serif}main{max-width:1480px;padding:22px 3%;margin:auto}header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{background:#112f43;color:white;padding:18px 24px;border-radius:15px}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px}small,footer{color:#61778a;font-size:13px}header small{color:#91e4d8;letter-spacing:1.6px;font-weight:600}nav{margin:15px 0;flex-wrap:wrap}select,button{background:white;color:inherit;border:1px solid #cfdae1;border-radius:8px;padding:9px;font:inherit;cursor:pointer}select{flex:1}button:hover{background:#dcf7f2}#cards,.grid{display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}article,section{background:white;padding:16px 20px;border-radius:13px;box-shadow:0 2px 6px #1934500a}article:first-child{background:#087a72;color:white}article:first-child small{color:#d0fffa}strong{font-size:clamp(20px,2vw,31px);display:block;letter-spacing:-.7px;margin-top:4px}.grid{margin:14px 0;grid-template-columns:1.35fr 1fr}section{min-width:0}h2{font-size:18px;margin-bottom:5px}.right{grid-row:span 2}.bar{display:block;width:100%;border:0;text-align:left;padding:5px 0;border-radius:3px;font-size:14px}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row b{font-weight:600}i{display:block;height:7px;margin-top:5px;border-radius:6px;background:#e7eff2}em{display:block;height:100%;background:#147f79;border-radius:6px}.right em{background:#4569c4}.right .bar{margin-top:6px}svg{width:100%;display:block;margin-top:8px}text{font-size:12px;fill:#587082}circle{cursor:pointer}circle:hover{r:7;fill:#ef9233}#detail{color:#087a72;font-weight:600}#detail button{margin-left:10px}footer{flex-wrap:wrap}dialog{border:0;border-radius:16px;width:min(900px,95vw);color:inherit}dialog::backdrop{background:#09263e80}td,th{text-align:left;padding:7px;border-bottom:1px solid #ddd}table{width:100%}@media(max-width:900px){.grid{display:block}section{margin-bottom:10px}#cards{grid-template-columns:repeat(2,1fr)}header{flex-wrap:wrap}.row span{max-width:70%}}@media print{main{padding:0}body{print-color-adjust:exact}nav button{display:none}}
+</style>
+<main><header><div><small>SUPERSTORE &nbsp; / &nbsp; US RETAIL &nbsp; • &nbsp; 2015–2018</small><h1>Sales performance</h1></div><div style="text-align:right"><b>Developed by Aman Verma</b><br>B.Tech CSE · 2nd Year · 2500320100163</div></header>
+<nav></nav><div id="detail"></div><div id="cards"></div>
+<div class="grid"><section><h2 id="trend"></h2><small id="peak"></small><div id="chart"></div></section>
+<section class="right"><h2>Top 10 products</h2><small>Ranked by revenue · Select a product for order details</small><div id="products"></div></section>
+<section><h2>Regional sales</h2><small>Choose a region to filter all results</small><div id="regions"></div></section></div>
+<footer><span>Kaggle · Rohit Sahoo · Superstore sales · USD</span><button onclick="orders()">View order lines</button><button onclick="downloadCSV()">Export selection ↓</button><button onclick="window.print()">Print</button></footer></main>
+<dialog><button style="float:right" onclick="this.parentNode.close()">Close</button><h2>Order lines</h2><p></p><table></table></dialog>
+<script>
+const data=/*DATA*/, el=s=>document.querySelector(s),fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),usd=n=>'$'+fmt(n,2),sum=a=>a.reduce((t,r)=>t+r[8],0),unique=(a,i)=>[...new Set(a.map(r=>r[i]))],esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let rows,month='',filters=[0,2,3,4].map((i,j)=>{
+ let s=document.createElement('select');s.add(new Option(['All years','All regions','All categories','All segments'][j],''));s.setAttribute('aria-label',s.options[0].text);
+ unique(data,i).sort().forEach(v=>s.add(new Option(v,v)));s.onchange=()=>{month='';render()};el('nav').append(s);return {i,s}
+});
+el('nav').insertAdjacentHTML('beforeend','<button onclick="resetAll()">Reset filters</button>');
+function resetAll(){filters.forEach(f=>f.s.value='');month='';render()}
+function group(a,i){let m=new Map;for(let r of a)m.set(r[i],(m.get(r[i])||0)+r[8]);return [...m].sort((a,b)=>b[1]-a[1])}
+function bars(id,i){
+ let target=el(id);target.innerHTML='';let g=group(rows,i).slice(0,10);
+ g.forEach(([k,v])=>{let b=document.createElement('button');b.className='bar';b.title=k+' • '+usd(v);b.innerHTML='<div class="row"><span>'+esc(k)+'</span><b>'+usd(v)+'</b></div><i><em style="width:'+100*v/g[0][1]+'%"></em></i>';b.onclick=()=>{if(i===2){filters[1].s.value=k;render()}else orders(k)};target.append(b)})
+}
+function render(){
+ let base=data.filter(r=>filters.every(({i,s})=>!s.value||s.value===String(r[i])));
+ rows=base.filter(r=>!month||r[1]===month);
+ let count=unique(rows,5).length,total=sum(rows);
+ el('#cards').innerHTML=['Sales','Orders','Customers','Avg. order value','Order lines'].map((k,i)=>'<article><small>'+k+'</small><strong>'+[usd(total),fmt(count),fmt(unique(rows,6).length),count?usd(total/count):'—',fmt(rows.length)][i]+'</strong></article>').join('');
+ el('#detail').innerHTML=month?month+'<button onclick="month=\'\';render()">Back to monthly view</button>':'';
+ bars('#regions',2);bars('#products',7);
+ let g=group(rows,month?9:1),max=g[0]?.[1]||1;
+ el('#trend').textContent=month?'Daily sales':'Monthly sales';
+ el('#peak').textContent=g.length?'Peak '+g[0][0].slice(0,10)+' · '+usd(max)+(month?'':' · Select a point to drill into a month'):'No sales for this selection';
+ let periods=month?Array.from({length:new Date(+month.slice(0,4),+month.slice(5),0).getDate()},(_,i)=>month+'-'+String(i+1).padStart(2,'0')):unique(data.filter(r=>!filters[0].s.value||r[0]==filters[0].s.value),1).sort();
+ let m=new Map(g.map(([k,v])=>[k.slice(0,10),v])),x=i=>66+598*i/(periods.length-1),y=v=>174-150*v/max,pts=periods.map((k,i)=>x(i)+','+y(m.get(k)||0)).join(' ');
+ el('#chart').innerHTML='<svg viewBox="0 0 698 207">'+[0,.5,1].map(f=>'<text x="0" y="'+(y(max*f)+4)+'">$'+fmt(max*f)+'</text><path stroke="#dee7ec" d="M66 '+y(max*f)+'H670"/>').join('')+'<polygon fill="#e0f5f1" points="66,174 '+pts+' 664,174"/><polyline fill="none" stroke="#078577" stroke-width="3" points="'+pts+'"/>'+periods.map((k,i)=>'<circle fill="#078577" cx="'+x(i)+'" cy="'+y(m.get(k)||0)+'" r="4"><title>'+k+' • '+usd(m.get(k)||0)+'</title></circle>'+(i%Math.ceil(periods.length/8)?'':'<text text-anchor="middle" x="'+x(i)+'" y="197">'+(month?k.slice(-2):k)+'</text>')).join('')+'</svg>';
+ el('#chart').querySelectorAll('circle').forEach((c,i)=>c.onclick=()=>{if(month)orders('',periods[i]);else{month=periods[i];render()}})
+}
+function orders(product='',day=''){
+ let a=rows.filter(r=>(!product||r[7]===product)&&(!day||r[9].startsWith(day))).sort((a,b)=>b[8]-a[8]);
+ el('dialog p').textContent='Largest '+Math.min(50,a.length)+' of '+a.length+' lines · Total '+usd(sum(a));
+ el('table').innerHTML='<tr><th>Date</th><th>Order</th><th>Product</th><th>Sales</th></tr>'+a.slice(0,50).map(r=>'<tr><td>'+r[9].slice(0,10)+'</td><td>'+r[5]+'</td><td>'+esc(r[7])+'</td><td>'+usd(r[8])+'</td></tr>').join('');el('dialog').showModal()
+}
+function downloadCSV(){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['Year,Month,Region,Category,Segment,Order,Customer,Product,Sales,Date\n'+rows.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\n')]));link.download='selection.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+render()
+</script></html>

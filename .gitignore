@@ -1,0 +1,9 @@
+__pycache__/
+.preview/
+.pbi/
+*.zip
+*.bundle
+*.log
+*.bad
+*.dsc
+~$*

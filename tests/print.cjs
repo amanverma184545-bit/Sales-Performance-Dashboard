@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');
+(async()=>{let b=await chromium.launch({channel:'chrome'});let p=await b.newPage();await p.goto(require('url').pathToFileURL('docs/Report.html').href);console.log(await p.locator('section').evaluateAll(ss=>ss.map(s=>Math.max(...[...s.children].filter(x=>x.tagName!='FOOTER').map(x=>x.getBoundingClientRect().bottom-s.getBoundingClientRect().top)))));await p.pdf({path:'Aman_Verma_Report.pdf',printBackground:true,preferCSSPageSize:true});await b.close()})()

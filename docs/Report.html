@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><title>Sales Performance Dashboard | Aman Verma</title>
+<style>
+@page{size:1280px 720px;margin:0}*{box-sizing:border-box}body{margin:0;background:#d4e3ea;font:24px/1.4 'Segoe UI',sans-serif;color:#143248}section{width:1280px;height:720px;position:relative;background:#f6fafb;padding:48px 68px;break-after:page;margin:auto;overflow:hidden}section:last-child{break-after:auto}header,footer{display:flex;justify-content:space-between;color:#06766c;font-weight:600;font-size:19px;letter-spacing:1px}footer{position:absolute;bottom:31px;left:68px;right:68px;color:#526d7a;font-size:17px;letter-spacing:0}h1,h2,h3,p{margin:0 0 18px}h1{font-size:76px;letter-spacing:-3px;line-height:1.1;margin:72px 0 24px}h2{font-size:43px;letter-spacing:-1.2px;margin:24px 0}h3{font-size:27px;color:#08786f}section:first-child{background:#102f43;color:white}section:first-child :is(header,footer){color:#91dfd2}section:first-child p{max-width:900px;font-size:29px}aside{display:flex;gap:48px;margin:36px 0}article{flex:1;min-width:0}b{color:#06766c}strong{display:block;font-size:42px;color:#8ce8d6}table{border-collapse:collapse;width:100%;font-size:22px}td,th{text-align:left;border-bottom:1px solid #c9d9df;padding:11px 8px}th{background:#12354b;color:white}mark{background:#d9f2ec;color:#095950;padding:16px 22px;display:block;margin-top:25px;font-size:22px}small{font-size:19px;color:#506c79}img{width:770px}a{color:#08786f}.bar{display:block;height:19px;background:#0a897e;margin:5px 0 19px}svg{display:block;width:100%}svg text{font:21px 'Segoe UI';fill:#143248}svg .head{font-weight:bold;fill:#08786f}svg rect{fill:white;stroke:#98bebd;stroke-width:2}svg path{fill:none;stroke:#08786f;stroke-width:3}
+section:not(:first-child){padding-top:30px;font-size:22px}h2{margin:15px 0}aside{margin:24px 0}td,th{padding:9px 8px}footer{bottom:20px}</style>
+<section><header>PROJECT 01 &nbsp; / &nbsp; RETAIL ANALYTICS <span>SUPERSTORE &nbsp; 2015–2018</span></header>
+<h1>Sales Performance Dashboard</h1><p>Where did sales grow, which products generated the most revenue, and did customers spend more per order?</p>
+<aside><article><strong>$2,261,536.78</strong>Sales</article><article><strong>4,922</strong>Orders</article><article><strong>793</strong>Customers</article></aside>
+<p style="margin-top:42px">Developed by Aman Verma</p><div>B.Tech CSE &nbsp; · &nbsp; 2nd Year &nbsp; · &nbsp; 2500320100163</div><div style="margin-top:18px;font-size:21px">GitHub &nbsp; <a style="color:#91dfd2" href="https://github.com/amanverma184545-bit/Sales-Performance-Dashboard">https://github.com/amanverma184545-bit/Sales-Performance-Dashboard</a></div></section>
+<section><h2>Five measures describe the sales picture</h2>
+<p>A single order can contain several products. Counting every row as an order would more than double the order count and understate average spending.</p>
+<table><tr><th>Measure</th><th>Definition within the selected filters</th><th>All years</th></tr>
+<tr><td>Sales</td><td>Sum of line amounts in USD</td><td>$2,261,536.78</td></tr>
+<tr><td>Orders</td><td>Distinct order IDs</td><td>4,922</td></tr>
+<tr><td>Customers</td><td>Distinct customer IDs</td><td>793</td></tr>
+<tr><td>Average order value</td><td>Sales divided by distinct orders</td><td>$459.48</td></tr>
+<tr><td>Order lines</td><td>Count of valid transaction rows</td><td>9,800</td></tr></table>
+<mark>Under a category filter, average order value includes only the selected category’s sales on each matching order.</mark>
+</section>
+<section><h2>Each sales line links to four dimensions</h2>
+<p>Python cleans the CSV. The Oracle design separates repeated attributes into four tables. Power BI imports the same cleaned rows as a portable snapshot.</p>
+<svg viewBox="0 0 1140 320">
+<path d="M305 75H360V114H405M305 243H360V211H405M735 114H780V75H835M735 211H780V243H835"/>
+<rect x="1" y="14" width="304" height="122" rx="10"/><rect x="1" y="182" width="304" height="122" rx="10"/><rect x="405" y="39" width="330" height="245" rx="10" style="fill:#d9f2ec"/><rect x="835" y="14" width="304" height="122" rx="10"/><rect x="835" y="182" width="304" height="122" rx="10"/>
+<g text-anchor="middle"><text x="153" y="50" class="head">AV_CUSTOMER</text><text x="153" y="84">customer_id (PK)</text><text x="153" y="112">segment</text>
+<text x="153" y="218" class="head">AV_CALENDAR</text><text x="153" y="252">order_date (PK)</text><text x="153" y="280">month, year</text>
+<text x="570" y="80" class="head">AV_FACT</text><text x="570" y="118">line_id (PK), order_id</text><text x="570" y="156">customer_id, order_date</text><text x="570" y="191">product_key, region</text><text x="570" y="239">sales (USD)</text>
+<text x="987" y="50" class="head">AV_PRODUCT</text><text x="987" y="84">product_key (PK)</text><text x="987" y="112">ID, name, category</text>
+<text x="987" y="225" class="head">AV_REGION</text><text x="987" y="265">region (PK)</text></g></svg>
+<small>Each dimension key matches many fact rows. A generated product key distinguishes the 32 product IDs that map to multiple names. The dashboard ranks products by displayed name.</small></section>
+<section><h2>How to explore a sales peak</h2><aside style="margin-top:0;gap:30px"><img src="Dashboard.png" style="object-fit:contain;max-height:497px"><article><h3>Offline dashboard</h3><p>Select a year, region, category or segment. All five measures update.</p><p>Choose November 2018 on the line chart to see each day. Select a product to inspect its order lines.</p><p>Reset filters before comparing regions.</p></article></aside></section>
+<section><h2>More orders drove 20.3% sales growth in 2018</h2>
+<aside><article><h3>Annual revenue</h3>2015 &nbsp; $479,856<span class="bar" style="width:66.46%"></span>2016 &nbsp; $459,436<span class="bar" style="width:63.63%"></span>2017 &nbsp; $600,193<span class="bar" style="width:83.12%"></span>2018 &nbsp; $722,052<span class="bar" style="width:100%"></span></article>
+<article><h3>Order volume rose 28.3%</h3><p>Orders increased from 1,295 to 1,661. Average order value fell 6.2%, from $463.47 to $434.71.</p><h3>November 2018 led all 48 months</h3><p>Sales reached $117,938.16. Technology contributed $49,409.10, about 42% of that month’s sales.</p></article></aside>
+<mark>Before increasing November stock, compare technology demand across prior years and check how much came from large individual orders.</mark></section>
+<section><h2>West led sales while East led average spending</h2>
+<table><tr><th>Region</th><th>Sales</th><th>Orders</th><th>Average order value</th></tr>
+<tr><td>West</td><td>$710,219.68</td><td>1,587</td><td>$447.52</td></tr>
+<tr><td>East</td><td>$669,518.73</td><td>1,369</td><td>$489.06</td></tr>
+<tr><td>Central</td><td>$492,646.91</td><td>1,156</td><td>$426.17</td></tr>
+<tr><td>South</td><td>$389,151.46</td><td>810</td><td>$480.43</td></tr></table>
+<aside><article><h3>Product leader</h3><p>The Canon imageCLASS 2200 Advanced Copier generated $61,599.82, more than twice the second-ranked product.</p></article><article><h3>Next decision</h3><p>Compare the East and West product mix before testing bundles in the West. The dataset lacks costs, so margin remains unknown.</p></article></aside></section>
+<section><h2>Data quality and reconciliation</h2>
+<table style="font-size:20px"><tr><th>Check</th><th>Result</th></tr>
+<tr><td>Source and cleaned CSV</td><td>9,800 rows each. Sales match at $2,261,536.7827, a 0% difference.</td></tr>
+<tr><td>Missing fields</td><td>11 missing postal codes. All 11 lines have a region and remain in the totals.</td></tr>
+<tr><td>Rejected lines</td><td>Zero repeated line IDs, negative sales, invalid order dates or missing required fields.</td></tr>
+<tr><td>Injected errors</td><td>Tests rejected a duplicate ID, null region, negative sale and invalid date.</td></tr>
+<tr><td>SQL validation</td><td>SQLite matched all 48 months and the top 10. Native Oracle execution is pending.</td></tr>
+<tr><td>Power BI Desktop</td><td>9,800 lines, $2.26M displayed. West showed $710.22K and 1,587 orders.</td></tr></table>
+<p style="margin-top:22px"><small>Power BI DAX returned $2,261,536.7827. The variance from the source was 0.0000%, within the 0.1% threshold. The report card rounds this total for display.</small></p>
+<small>Source &nbsp; <a href="https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting">Rohit Sahoo, Superstore Sales Dataset, train.csv on Kaggle</a></small></section>
+<script>document.querySelectorAll('section').forEach((s,i)=>{if(i)s.insertAdjacentHTML('afterbegin','<header>SALES PERFORMANCE DASHBOARD <span>0'+(i+1)+' / 07</span></header>');if(i)s.insertAdjacentHTML('beforeend','<footer>Aman Verma · B.Tech CSE · 2nd Year · 2500320100163<span>Superstore · US retail · 2015–2018</span></footer>')})</script>
+
+
+

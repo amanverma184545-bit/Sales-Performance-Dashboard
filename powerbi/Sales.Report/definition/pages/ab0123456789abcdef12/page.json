@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ab0123456789abcdef12",
+  "displayName": "Sales Performance | Aman Verma",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1400
+}
